@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anima Automata — Investor Briefing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --surface2: #edeae1;
+      --border: #d8d2c4;
+      --accent: #7a5818;
+      --accent-light: #c4a048;
+      --accent2: #3d3170;
+      --text: #1a1712;
+      --muted: #78706a;
+      --green: #296848;
+      --red: #a03232;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Serif KR', sans-serif;
+      font-size: 16px;
+      line-height: 1.78;
+    }
+
+    /* ── LANG TOGGLE ── */
+    #lang-toggle {
+      position: fixed;
+      top: 18px; right: 28px;
+      z-index: 1000;
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(245,242,235,0.94);
+      backdrop-filter: blur(20px);
+    }
+    #lang-toggle button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      font-family: inherit;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    #lang-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: rgba(245,242,235,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 900;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      height: 56px;
+      gap: 32px;
+    }
+    nav .logo {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--text);
+      font-weight: 700;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-right: 8px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--text); }
+    nav a.demo-btn {
+      background: var(--accent2);
+      color: #fff !important;
+      padding: 7px 20px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      margin-left: auto;
+      transition: opacity 0.2s;
+    }
+    nav a.demo-btn:hover { opacity: 0.82; }
+
+    /* ── DEMO SECTION ── */
+    #demo {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 104px 64px;
+    }
+    #demo > div { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .demo-chars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 40px 0;
+    }
+    .demo-char-card {
+      padding: 32px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      background: var(--surface);
+      position: relative;
+    }
+    .demo-char-card:hover { background: #fdfcf8; }
+    .demo-char-card.selected {
+      background: #fdfcf8;
+      box-shadow: inset 0 -3px 0 var(--accent);
+    }
+    .demo-char-avatar {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .demo-char-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .demo-char-era {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .demo-char-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .demo-chat-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+      display: none;
+    }
+    .demo-chat-wrap.active { display: block; }
+    .demo-chat-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface2);
+    }
+    .demo-chat-header .avatar { font-size: 24px; }
+    .demo-chat-header .char-info .name {
+      font-size: 14px; font-weight: 600; color: var(--text);
+    }
+    .demo-chat-header .char-info .tag {
+      font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .demo-chat-header .persona-badge {
+      margin-left: auto;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      border: 1px solid var(--accent2);
+      padding: 3px 10px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .demo-messages {
+      height: 380px;
+      overflow-y: auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .demo-messages::-webkit-scrollbar { width: 3px; }
+    .demo-messages::-webkit-scrollbar-track { background: transparent; }
+    .demo-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .msg {
+      max-width: 78%;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      line-height: 1.65;
+      animation: msgIn 0.2s ease;
+    }
+    @keyframes msgIn { from { opacity:0; transform: translateY(5px); } to { opacity:1; transform: translateY(0); } }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent2);
+      color: #fff;
+    }
+    .msg.char {
+      align-self: flex-start;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .msg.char .speaker {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .msg.typing .dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .msg.typing .dots span {
+      width: 5px; height: 5px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: dot-pulse 1.2s infinite;
+    }
+    .msg.typing .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .msg.typing .dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot-pulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+    .demo-input-row {
+      display: flex;
+      border-top: 1px solid var(--border);
+    }
+    .demo-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 16px 20px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .demo-input-row input::placeholder { color: var(--muted); opacity: 0.6; }
+    .demo-input-row button {
+      background: var(--accent2);
+      color: #fff;
+      border: none;
+      padding: 0 28px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: opacity 0.2s;
+    }
+    .demo-input-row button:hover { opacity: 0.8; }
+    .demo-suggested {
+      padding: 14px 20px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .demo-suggested button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+      padding: 5px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+    }
+    .demo-suggested button:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+    .demo-notice {
+      margin-top: 20px;
+      padding: 14px 20px;
+      border-left: 2px solid var(--accent2);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+      background: var(--surface2);
+    }
+    .demo-notice strong { color: var(--accent2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 0 64px 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: 'ANIMA';
+      position: absolute;
+      top: 50%;
+      left: -0.04em;
+      transform: translateY(-54%);
+      font-size: clamp(150px, 23vw, 320px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(122,88,24,0.09);
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-label::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(56px, 10vw, 128px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 0.93;
+      margin-bottom: 32px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(22px, 3vw, 36px);
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 400;
+      margin-bottom: 8px;
+      max-width: 620px;
+      line-height: 1.3;
+    }
+    .hero-sub {
+      font-size: 11px;
+      color: var(--accent2);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 52px;
+      opacity: 0.7;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 28px;
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: #5c4012; border-color: #5c4012; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 104px 64px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .section-label::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .section-lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 56px;
+      line-height: 1.8;
+    }
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── CARDS ── */
+    .card-grid {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card-grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card {
+      background: var(--surface);
+      padding: 32px;
+      transition: background 0.2s;
+    }
+    .card:hover { background: #fdfcf8; }
+    .card-icon {
+      font-size: 22px;
+      margin-bottom: 16px;
+      opacity: 0.85;
+    }
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .card-accent { border-left: 2px solid var(--accent); }
+    .card-purple { border-left: 2px solid var(--accent2); }
+
+    /* ── QUOTE ── */
+    .quote-block {
+      padding: 48px 0 36px;
+      margin: 8px 0 48px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .quote-block blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+    .quote-block cite {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── PRODUCT LAYERS ── */
+    .layers {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .layer {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 0;
+      align-items: stretch;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .layer:last-child { border-bottom: none; }
+    .layer:hover { background: #fdfcf8; }
+    .layer-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .layer > div:last-child { padding: 24px 28px; }
+    .layer h3 { font-size: 15px; margin-bottom: 6px; color: var(--text); font-weight: 600; }
+    .layer p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── ROADMAP ── */
+    .roadmap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 120px 22px 1fr;
+      gap: 0 20px;
+      position: relative;
+      padding-bottom: 32px;
+      align-items: start;
+    }
+    .roadmap-item:last-child { padding-bottom: 0; }
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: 151px;
+      top: 16px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+    .roadmap-item:last-child::before { display: none; }
+    .roadmap-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+      margin-top: 4px;
+      justify-self: center;
+      position: relative;
+      z-index: 1;
+    }
+    .roadmap-phase {
+      text-align: right;
+      padding-top: 2px;
+    }
+    .roadmap-phase .phase-label {
+      font-size: 11px;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .roadmap-phase .phase-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+    .roadmap-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+    }
+    .roadmap-content h3 { font-size: 15px; margin-bottom: 10px; font-weight: 600; }
+    .roadmap-content ul {
+      list-style: none;
+      padding: 0;
+    }
+    .roadmap-content ul li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .roadmap-content ul li::before {
+      content: '—';
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── TABLE ── */
+    .phase-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .phase-table th {
+      background: var(--surface2);
+      color: var(--text);
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .phase-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+    .phase-table tr:last-child td { border-bottom: none; }
+    .phase-table tr:hover td { background: rgba(0,0,0,0.015); }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge-green { background: rgba(41,104,72,0.1); color: var(--green); }
+    .badge-yellow { background: rgba(122,88,24,0.1); color: var(--accent); }
+    .badge-red { background: rgba(160,50,50,0.1); color: var(--red); }
+
+    /* ── ENGINES ── */
+    .engine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .engine-card {
+      background: var(--surface);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+    .engine-card:hover { background: #fdfcf8; }
+    .engine-card::after {
+      content: attr(data-num);
+      position: absolute;
+      bottom: -12px;
+      right: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 84px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--surface2);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .engine-num {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .engine-card h3 { font-size: 16px; margin-bottom: 10px; font-weight: 600; }
+    .engine-card p { font-size: 13px; color: var(--muted); line-height: 1.65; position: relative; z-index: 1; }
+    .engine-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .tag {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 2px;
+      background: var(--surface2);
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── BIZ MODEL ── */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .biz-card {
+      background: var(--surface);
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+    .biz-card:hover { background: #fdfcf8; }
+    .biz-card .biz-icon { font-size: 22px; margin-bottom: 12px; opacity: 0.85; }
+    .biz-card h4 { font-size: 14px; margin-bottom: 6px; color: var(--text); font-weight: 600; }
+    .biz-card p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+    /* ── POSITIONING ── */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .compare-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .compare-col.highlight { border-color: var(--accent); }
+    .compare-col h3 { font-size: 17px; margin-bottom: 18px; font-weight: 600; }
+    .compare-col ul { list-style: none; }
+    .compare-col ul li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+    }
+    .compare-col ul li:last-child { border-bottom: none; }
+    .compare-col ul li .li-icon { color: var(--accent); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      padding: 60px 64px;
+      text-align: center;
+    }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 2.2; }
+    footer .footer-logo {
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: rgba(255,255,255,0.85); }
+
+    /* ── LANG VISIBILITY ── */
+    .en { display: block; }
+    .ko { display: none; }
+    body.korean .en { display: none; }
+    body.korean .ko { display: block; }
+    /* inline spans */
+    span.en { display: inline; }
+    span.ko { display: none; }
+    body.korean span.en { display: none; }
+    body.korean span.ko { display: inline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      nav { padding: 0 24px; gap: 20px; }
+      nav a:nth-child(n+4) { display: none; }
+      .hero { padding: 0 28px 72px; }
+      section { padding: 72px 28px; }
+      #demo { padding: 72px 28px; }
+      .demo-chars { grid-template-columns: 1fr; }
+      .roadmap-item { grid-template-columns: 80px 20px 1fr; gap: 0 12px; }
+      .roadmap-item::before { left: 99px; }
+      .compare { grid-template-columns: 1fr; }
+      footer { padding: 48px 28px; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .revealed { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div id="lang-toggle">
+  <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="btn-ko" onclick="setLang('ko')">한국어</button>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#top" class="logo" style="text-decoration:none;">Anima Automata</a>
+  <a href="#vision"><span class="en">Vision</span><span class="ko">비전</span></a>
+  <a href="#product"><span class="en">Product</span><span class="ko">제품</span></a>
+  <a href="#gallery"><span class="en">Characters</span><span class="ko">캐릭터</span></a>
+  <a href="#technology"><span class="en">Technology</span><span class="ko">기술</span></a>
+  <a href="#roadmap"><span class="en">Roadmap</span><span class="ko">로드맵</span></a>
+  <a href="#ontology"><span class="en">Ontology</span><span class="ko">온톨로지</span></a>
+  <a href="#bizmodel"><span class="en">Business</span><span class="ko">사업모델</span></a>
+  <a href="#demo" class="demo-btn"><span class="en">✦ Demo</span><span class="ko">✦ 데모</span></a>
+</nav>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<div class="hero" id="top">
+  <div class="hero-label en">Confidential — Investor Briefing</div>
+  <div class="hero-label ko">기밀 — 예비투자자 브리핑</div>
+
+  <h1>ANIMA <span>AUTOMATA</span></h1>
+
+  <p class="hero-tagline en">Awaken Your Persona. Then It Remembers You.</p>
+  <p class="hero-tagline ko">당신의 페르소나를 깨워라. 그리고 그것이 당신을 기억한다.</p>
+
+  <p class="hero-sub">Anima (soul) + Automata (mechanism) — Soul in Machine</p>
+
+  <div class="hero-cta">
+    <a href="#vision" class="btn btn-primary en">Explore the Vision</a>
+    <a href="#vision" class="btn btn-primary ko">비전 보기</a>
+    <a href="#roadmap" class="btn btn-outline en">Development Roadmap</a>
+    <a href="#roadmap" class="btn btn-outline ko">개발 로드맵</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ─────────────────── VISION ─────────────────── -->
+<section id="vision" class="reveal">
+  <div class="section-label en">Vision</div>
+  <div class="section-label ko">비전</div>
+
+  <h2 class="section-title en">From Collecting Characters<br>to Living With Them</h2>
+  <h2 class="section-title ko">캐릭터를 수집하는 시대에서<br>캐릭터와 살아가는 시대로</h2>
+
+  <div class="quote-block">
+    <blockquote>"Characters are no longer content. They are becoming companions."</blockquote>
+    <cite>— Anima Automata Core Thesis</cite>
+  </div>
+
+  <div class="card-grid card-grid-3">
+    <div class="card card-accent">
+      <div class="card-icon">🎭</div>
+      <h3 class="en">Before</h3>
+      <h3 class="ko">기존</h3>
+      <p class="en">Static dolls. No reaction, no memory, no relationship.</p>
+      <p class="ko">반응 없고, 기억 없고, 관계 없는 정적 인형.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-icon">✦</div>
+      <h3 class="en">Anima Automata</h3>
+      <h3 class="ko">Anima Automata</h3>
+      <p class="en">Doll + AI + Character Foundry.<br>Object → Presence → Relationship Asset.</p>
+      <p class="ko">인형 + AI + Character Foundry.<br>Object → Presence → Relationship Asset.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-icon">🔱</div>
+      <h3 class="en">The Moat</h3>
+      <h3 class="ko">핵심 해자</h3>
+      <p class="en">Brains borrowed. Characters built.<br>Our edge is Character Architecture.</p>
+      <p class="ko">두뇌는 빌리고, 캐릭터는 만든다.<br>경쟁력은 캐릭터 설계 OS.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── WHY NOW ─────────────────── -->
+<section id="whynow" class="reveal">
+  <div class="section-label en">Why Now</div>
+  <div class="section-label ko">왜 지금인가</div>
+
+  <h2 class="section-title en">Three Convergences</h2>
+  <h2 class="section-title ko">세 가지 수렴</h2>
+
+  <div class="card-grid card-grid-3">
+    <div class="card card-purple">
+      <div class="card-icon">💬</div>
+      <h3 class="en">Demand Proven</h3>
+      <h3 class="ko">욕망 검증 완료</h3>
+      <p class="en">200M+ users already talk to AI characters daily. The desire is real — but existing platforms are cloud-locked, generic, and screenbound.</p>
+      <p class="ko">2억+ 사용자가 이미 AI 캐릭터와 매일 대화. 수요는 입증됐지만 기존 플랫폼은 클라우드 종속·범용·화면 한정.</p>
+    </div>
+    <div class="card card-purple">
+      <div class="card-icon">🏭</div>
+      <h3 class="en">Manufacturing Ready</h3>
+      <h3 class="ko">제조 장벽 낮아짐</h3>
+      <p class="en">HK / China supply chain accessible. Hardware barriers at historic lows.</p>
+      <p class="ko">홍콩·중국 공급망 활용 가능. 하드웨어 제작 장벽 역대 최저.</p>
+    </div>
+    <div class="card card-purple">
+      <div class="card-icon">🧠</div>
+      <h3 class="en">Edge AI Chips Are Here</h3>
+      <h3 class="ko">엣지 AI 칩 시대 도래</h3>
+      <p class="en">Snapdragon 8 Gen 3 · Dimensity 9300 run 1B–4B models fully on-device. The hardware prerequisite finally exists.</p>
+      <p class="ko">Snapdragon 8 Gen 3 · Dimensity 9300으로 1B~4B 모델 완전 온디바이스 구동 가능. 하드웨어 전제조건 충족.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px; background: linear-gradient(135deg, rgba(155,125,63,0.07), rgba(92,78,138,0.07)); border:1px solid var(--accent); border-radius:12px; padding:24px 28px;">
+    <p style="font-size:18px; font-style:italic; color:var(--text); margin-bottom:0;" class="en">"100% On-Device Brain. No cloud dependency. Not even Phase 1."</p>
+    <p style="font-size:18px; font-style:italic; color:var(--text); margin-bottom:0;" class="ko">"100% 온디바이스 브레인. 클라우드 의존 없음. 1단계부터."</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── MARKET THESIS ─────────────────── -->
+<section id="markthesis" class="reveal">
+  <div class="section-label en">Market Thesis</div>
+  <div class="section-label ko">시장 이론</div>
+
+  <h2 class="section-title en">The Doll Market Already Exists</h2>
+  <h2 class="section-title ko">인형 시장은 이미 거대하다</h2>
+
+  <p class="section-lead en">People already own, collect, and form attachments to dolls. We're adding memory and relationship. Anima Automata combines all three instincts.</p>
+  <p class="section-lead ko">사람들은 이미 인형을 소유하고, 수집하고, 애착을 형성한다. 우리는 여기에 기억과 관계를 더한다.</p>
+
+  <div class="card-grid card-grid-3">
+    <div class="card">
+      <div class="card-icon">🪞</div>
+      <h3 class="en">Projection</h3>
+      <h3 class="ko">투영형</h3>
+      <p class="en">Barbie · Blythe · BJD<br><span style="color:var(--muted); font-size:13px;">Identity expression</span></p>
+      <p class="ko">바비 · 브라이스 · BJD<br><span style="color:var(--muted); font-size:13px;">정체성 투사</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧸</div>
+      <h3 class="en">Relationship</h3>
+      <h3 class="ko">관계형</h3>
+      <p class="en">Tamagotchi · Furby<br><span style="color:var(--muted); font-size:13px;">"It feels alive"</span></p>
+      <p class="ko">다마고치 · 퍼비<br><span style="color:var(--muted); font-size:13px;">"살아있는 것 같다"</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3 class="en">World</h3>
+      <h3 class="ko">세계관형</h3>
+      <p class="en">Pokémon · Sanrio · Disney<br><span style="color:var(--muted); font-size:13px;">IP-driven purchase</span></p>
+      <p class="ko">포켓몬 · 산리오 · 디즈니<br><span style="color:var(--muted); font-size:13px;">IP 기반 구매</span></p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── PRODUCT ─────────────────── -->
+<section id="product" class="reveal">
+  <div class="section-label en">Product</div>
+  <div class="section-label ko">제품</div>
+
+  <h2 class="section-title en">A Living Collectible — 4 Layers</h2>
+  <h2 class="section-title ko">살아있는 수집품 — 4개 레이어</h2>
+
+  <p class="section-lead en">Each Automaton is a synthesis of physical artistry, character intelligence, persistent memory, and multi-sensor presence.</p>
+  <p class="section-lead ko">각 Automaton은 물리적 조형미, 캐릭터 지능, 지속적 기억, 다중 센서 존재감의 합성물입니다.</p>
+
+  <div class="layers">
+    <div class="layer">
+      <div class="layer-num">L1</div>
+      <div>
+        <h3 class="en">Artifact — Beautiful Object First</h3>
+        <h3 class="ko">Artifact — 좋은 인형이 먼저</h3>
+        <p class="en">Plush-tech hybrid · mini-robot · chibi collectible. Sculptural appeal before everything else.</p>
+        <p class="ko">Plush-tech hybrid · mini-robot · chibi premium collectible. 조형미·수집욕·진열욕.</p>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-num">L2</div>
+      <div>
+        <h3 class="en">Brain — On-Device Character sLLM</h3>
+        <h3 class="ko">Brain — 온디바이스 캐릭터 sLLM</h3>
+        <p class="en">Each character runs a unique on-device model. Hwang Jini (poetry · melancholy) · Don Quixote (idealism · courage) · Buddha (compassion · silence).</p>
+        <p class="ko">각 캐릭터가 고유한 온디바이스 모델 구동. 황진이(시·허무) · 돈키호테(이상·용기) · 부처(자비·침묵).</p>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-num">L3</div>
+      <div>
+        <h3 class="en">Memory — Relationships Don't Erase</h3>
+        <h3 class="ko">Memory — 관계는 지워지지 않는다</h3>
+        <p class="en">WORM 4-layer memory: Episodic → Emotional → Relational → Mythic. The longer you live with it, the deeper it knows you.</p>
+        <p class="ko">WORM 4층 메모리: Episodic → Emotional → Relational → Mythic. 함께할수록 더 깊이 당신을 안다.</p>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-num">L4</div>
+      <div>
+        <h3 class="en">Presence — Multi-Sensor</h3>
+        <h3 class="ko">Presence — 다중 센서</h3>
+        <p class="en">Vision · Voice · Touch · Smell · Temperature · Motion<br><span style="color:var(--muted); font-size:13px;">"You had wine tonight." · "Your hands are cold."</span></p>
+        <p class="ko">Vision · Voice · Touch · Smell · Temperature · Motion<br><span style="color:var(--muted); font-size:13px;">"오늘 와인 마셨네." · "손이 차갑다."</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── CHARACTER GALLERY ─────────────────── -->
+<section id="gallery" class="reveal">
+  <div class="section-label en">Character Samples</div>
+  <div class="section-label ko">캐릭터 샘플</div>
+
+  <h2 class="section-title en">Living Collectibles — First Look</h2>
+  <h2 class="section-title ko">살아있는 수집품 — 첫 번째 공개</h2>
+
+  <p class="section-lead en">Each Automaton is designed as a premium collectible first — with full Character Architecture running inside. These are early concept renders of the first character lineup.</p>
+  <p class="section-lead ko">각 Automaton은 프리미엄 수집품으로 먼저 설계됩니다 — 내부에서 완전한 캐릭터 아키텍처가 작동합니다. 첫 번째 캐릭터 라인업의 초기 컨셉 렌더입니다.</p>
+
+  <div style="display:grid; gap:16px;">
+    <!-- Row 1: full width -->
+    <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border); cursor:zoom-in;" onclick="openLightbox(this)">
+      <img src="assets/char-hamlet-donquixote.png" alt="Hamlet & Don Quixote" style="width:100%; display:block; transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+      <div style="background:var(--surface); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <span style="font-size:15px; font-weight:bold; color:var(--text);">Hamlet</span>
+          <span style="color:var(--border); margin:0 10px;">·</span>
+          <span style="font-size:15px; font-weight:bold; color:var(--text);">Don Quixote</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <span class="tag en">Melancholy · Doubt · Intellect</span>
+          <span class="tag ko">멜랑콜리 · 의심 · 지성</span>
+          <span class="tag en">Chivalry · Dreams · Courage</span>
+          <span class="tag ko">기사도 · 꿈 · 용기</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Don Quixote + Sancho full width -->
+    <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border); cursor:zoom-in;" onclick="openLightbox(this)">
+      <img src="assets/char-donquixote-sancho.png" alt="Don Quixote & Sancho Panza" style="width:100%; display:block; transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+      <div style="background:var(--surface); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <span style="font-size:15px; font-weight:bold; color:var(--text);">Don Quixote</span>
+          <span style="color:var(--border); margin:0 10px;">·</span>
+          <span style="font-size:15px; font-weight:bold; color:var(--text);">Sancho Panza</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tag en">Idealism vs Pragmatism</span>
+          <span class="tag ko">이상주의 vs 실용주의</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Buddha + Jesus full width -->
+    <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border); cursor:zoom-in;" onclick="openLightbox(this)">
+      <img src="assets/char-buddha-jesus.png" alt="Buddha & Jesus" style="width:100%; display:block; transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+      <div style="background:var(--surface); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <span style="font-size:15px; font-weight:bold; color:var(--text);">Buddha</span>
+          <span style="color:var(--border); margin:0 10px;">·</span>
+          <span style="font-size:15px; font-weight:bold; color:var(--text);">Jesus</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tag en">Compassion · Wisdom vs Love · Forgiveness</span>
+          <span class="tag ko">자비·지혜 vs 사랑·용서</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; align-items:center; justify-content:center; cursor:zoom-out;" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" style="max-width:92vw; max-height:92vh; border-radius:8px; box-shadow:0 0 60px rgba(0,0,0,0.8);">
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── TECHNOLOGY ─────────────────── -->
+<section id="technology" class="reveal">
+  <div class="section-label en">Technology</div>
+  <div class="section-label ko">기술</div>
+
+  <h2 class="section-title en">Character Foundry — 6 Engines</h2>
+  <h2 class="section-title ko">Character Foundry — 6개 엔진</h2>
+
+  <p class="section-lead en">The Character Foundry is the industrialization engine for character production — not a model company, but a character architecture OS.</p>
+  <p class="section-lead ko">Character Foundry는 캐릭터 생산의 산업화 엔진입니다. 모델 회사가 아닌, 캐릭터 설계 OS입니다.</p>
+
+  <div class="engine-grid">
+    <div class="engine-card" data-num="01">
+      <div class="engine-num">Engine 01</div>
+      <h3 class="en">Canon Engine</h3>
+      <h3 class="ko">Canon Engine</h3>
+      <p class="en">Collects character source material — literary texts, philosophy, history, mythology.</p>
+      <p class="ko">캐릭터 원전 수집 — 문학·철학·역사·신화.</p>
+      <div class="tags"><span class="tag">Literature</span><span class="tag">History</span><span class="tag">Philosophy</span></div>
+    </div>
+
+    <div class="engine-card" data-num="02">
+      <div class="engine-num">Engine 02</div>
+      <h3 class="en">Persona Compiler</h3>
+      <h3 class="ko">Persona Compiler</h3>
+      <p class="en">Compiles canon → Persona Graph: value vectors, Speech DNA, taboo modes.</p>
+      <p class="ko">원전 → Persona Graph 컴파일: 가치 벡터, Speech DNA, 금지 모드.</p>
+      <div class="tags"><span class="tag">Persona Graph</span><span class="tag">Speech DNA</span></div>
+    </div>
+
+    <div class="engine-card" data-num="03">
+      <div class="engine-num">Engine 03</div>
+      <h3 class="en">Memory Engine (WORM)</h3>
+      <h3 class="ko">Memory Engine (WORM)</h3>
+      <p class="en">4-layer immutable memory:<br>Episodic → Emotional → Relational → Mythic.</p>
+      <p class="ko">4층 불변 기억:<br>Episodic → Emotional → Relational → Mythic.</p>
+      <div class="tags"><span class="tag">WORM</span><span class="tag">4-Layer</span></div>
+    </div>
+
+    <div class="engine-card" data-num="04">
+      <div class="engine-num">Engine 04</div>
+      <h3 class="en">Sensor Interpreter</h3>
+      <h3 class="ko">Sensor Interpreter</h3>
+      <p class="en">Fuses sensor data into emotional context.<br><span style="color:var(--muted); font-size:13px;">face=depressed · hug=8s · voice=trembling</span></p>
+      <p class="ko">센서 데이터를 감정 맥락으로 융합.<br><span style="color:var(--muted); font-size:13px;">표정=우울 · 포옹=8초 · 목소리=떨림</span></p>
+      <div class="tags"><span class="tag">Vision</span><span class="tag">Touch</span><span class="tag">Voice</span></div>
+    </div>
+
+    <div class="engine-card" data-num="05">
+      <div class="engine-num">Engine 05</div>
+      <h3 class="en">Runtime Personality Engine</h3>
+      <h3 class="ko">Runtime Personality Engine</h3>
+      <p class="en">Real-time controller: Sensor → Memory → Persona → LLM → Style Enforcer → Output.</p>
+      <p class="ko">실시간 제어기: 센서 → 기억 → 페르소나 → LLM → 스타일 필터 → 출력.</p>
+      <div class="tags"><span class="tag">Style Enforcer</span><span class="tag">Response Planner</span></div>
+    </div>
+
+    <div class="engine-card" data-num="06">
+      <div class="engine-num">Engine 06</div>
+      <h3 class="en">Debate Engine ✦</h3>
+      <h3 class="ko">Debate Engine ✦</h3>
+      <p class="en">Two characters debate live on love, war, god, freedom. Auto-published as podcasts.</p>
+      <p class="ko">두 캐릭터 실시간 토론: 사랑·전쟁·신·자유. 자동 팟캐스트 퍼블리싱.</p>
+      <div class="tags"><span class="tag">Doll-to-Doll</span><span class="tag">Podcast</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── ROADMAP ─────────────────── -->
+<section id="roadmap" class="reveal">
+  <div class="section-label en">Development Roadmap</div>
+  <div class="section-label ko">개발 로드맵</div>
+
+  <h2 class="section-title en">Four-Phase Architecture</h2>
+  <h2 class="section-title ko">4단계 개발 아키텍처</h2>
+
+  <p class="section-lead en">From MVP validation to full on-device character intelligence — each phase builds on the last with measurable milestones.</p>
+  <p class="section-lead ko">MVP 검증부터 완전한 온디바이스 캐릭터 지능까지 — 각 단계는 측정 가능한 마일스톤 위에 구축됩니다.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="roadmap-phase">
+        <div class="phase-label"><span class="en">Phase 1a</span><span class="ko">1단계 A</span></div>
+        <div class="phase-time">M ~ M+3</div>
+      </div>
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-content">
+        <h3><span class="en">On-Device RAG + Persona Graph — Build</span><span class="ko">온디바이스 RAG + Persona Graph — 구축</span></h3>
+        <ul>
+          <li><span class="en">Base: small open LLM on-device (Phi-3 Mini / Gemma 3 / Qwen 2.5)</span><span class="ko">베이스: 온디바이스 소형 오픈 LLM (Phi-3 Mini / Gemma 3 / Qwen 2.5)</span></li>
+          <li><span class="en">5 priority characters with full Persona Kernel</span><span class="ko">Persona Kernel 완성된 우선 순위 캐릭터 5종</span></li>
+          <li><span class="en">Web / App demo (cloud-free)</span><span class="ko">웹/앱 데모 (클라우드 불필요)</span></li>
+          <li><span class="en">Hardware sample integration</span><span class="ko">하드웨어 샘플과 연동</span></li>
+          <li><span class="en">Sensor context input experiments</span><span class="ko">센서 context 입력 실험</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-phase">
+        <div class="phase-label"><span class="en">Phase 1b</span><span class="ko">1단계 B</span></div>
+        <div class="phase-time">M+3 ~ M+6</div>
+      </div>
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-content">
+        <h3><span class="en">RAG + Persona Graph — Refinement</span><span class="ko">RAG + Persona Graph — 고도화</span></h3>
+        <ul>
+          <li><span class="en">Persona Fidelity Score measurement</span><span class="ko">Persona Fidelity Score 측정</span></li>
+          <li><span class="en">Conversation retention rate measurement</span><span class="ko">대화 유지율 측정</span></li>
+          <li><span class="en">User character differentiation test</span><span class="ko">유저가 캐릭터 차이를 느끼는지 테스트</span></li>
+          <li><span class="en">Doll-to-Doll Debate feature implementation</span><span class="ko">Doll-to-Doll Debate 기능 구현</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-phase">
+        <div class="phase-label"><span class="en">Phase 2</span><span class="ko">2단계</span></div>
+        <div class="phase-time">M+6 ~ M+12</div>
+      </div>
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-content">
+        <h3><span class="en">LoRA per Character — Character Strengthening</span><span class="ko">캐릭터별 LoRA — 캐릭터성 강화</span></h3>
+        <ul>
+          <li><span class="en">LoRA applied to Top 3 characters</span><span class="ko">Top 3 캐릭터 LoRA 적용</span></li>
+          <li><span class="en">Brain Pack architecture design</span><span class="ko">Brain Pack 구조 설계</span></li>
+          <li><span class="en">Subscription model test</span><span class="ko">구독 모델 테스트</span></li>
+          <li><span class="en">Voice Pack test</span><span class="ko">Voice Pack 테스트</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-phase">
+        <div class="phase-label"><span class="en">Phase 3</span><span class="ko">3단계</span></div>
+        <div class="phase-time">M+12 ~ M+24</div>
+      </div>
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-content">
+        <h3><span class="en">Micro-sLLM Distillation — On-Device Independence</span><span class="ko">Micro-sLLM 증류 — 온디바이스 독립</span></h3>
+        <ul>
+          <li><span class="en">Top 1–3 characters converted to Micro-sLLM</span><span class="ko">Top 1~3 캐릭터 Micro-sLLM화</span></li>
+          <li><span class="en">On-device deployment</span><span class="ko">온디바이스 탑재</span></li>
+          <li><span class="en">Offline conversation enabled</span><span class="ko">오프라인 대화 가능</span></li>
+          <li><span class="en">Premium Automaton launch</span><span class="ko">프리미엄 Automaton 출시</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── ONTOLOGY ─────────────────── -->
+<section id="ontology" class="reveal">
+  <div class="section-label en">Ontology Build Plan</div>
+  <div class="section-label ko">온톨로지 구축 계획</div>
+
+  <h2 class="section-title en">Three-Phase Intelligence Architecture</h2>
+  <h2 class="section-title ko">3단계 지능 아키텍처</h2>
+
+  <div class="quote-block" style="margin-bottom:40px;">
+    <blockquote>"The base LLM is the engine block. The Character Architecture is what makes it a Ferrari."</blockquote>
+    <cite>— Anima Automata Architecture Principle</cite>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px; margin-bottom:40px;">
+    <div style="background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:20px;">
+      <div style="font-size:11px; color:var(--muted); letter-spacing:0.1em; margin-bottom:10px; text-transform:uppercase;">Phase 1–2 Base Models</div>
+      <div style="font-size:14px; color:var(--text); line-height:1.9;">
+        Phi-3 Mini (3.8B) · Gemma 3 (1B/4B)<br>
+        Qwen 2.5 (0.5B/3B) · Llama 3.2 (1B/3B)<br>
+        <span style="color:var(--muted); font-size:13px;">Snapdragon 8 Gen 3 / Dimensity 9300</span>
+      </div>
+    </div>
+    <div style="background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:20px;">
+      <div style="font-size:11px; color:var(--muted); letter-spacing:0.1em; margin-bottom:10px; text-transform:uppercase;" class="en">Why Small Models Work</div>
+      <div style="font-size:11px; color:var(--muted); letter-spacing:0.1em; margin-bottom:10px; text-transform:uppercase;" class="ko">소형 모델이 통하는 이유</div>
+      <p style="font-size:14px; color:var(--text);" class="en">Base LLM: grammar + reasoning.<br>Character OS: <em>everything else.</em></p>
+      <p style="font-size:14px; color:var(--text);" class="ko">Base LLM: 문법 + 추론.<br>캐릭터 OS: <em>나머지 전부.</em></p>
+    </div>
+    <div style="background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:20px;">
+      <div style="font-size:11px; color:var(--muted); letter-spacing:0.1em; margin-bottom:10px; text-transform:uppercase;" class="en">Our Path</div>
+      <div style="font-size:11px; color:var(--muted); letter-spacing:0.1em; margin-bottom:10px; text-transform:uppercase;" class="ko">우리의 선택</div>
+      <p style="font-size:14px; color:var(--text);" class="en">Cloud API + thin prompt = Character.ai.<br><span style="color:var(--accent); font-weight:600;">Small model + deep Character OS = us.</span></p>
+      <p style="font-size:14px; color:var(--text);" class="ko">Cloud API + 얇은 프롬프트 = Character.ai.<br><span style="color:var(--accent); font-weight:600;">소형 모델 + 깊은 캐릭터 OS = 우리.</span></p>
+    </div>
+  </div>
+
+  <!-- Phase comparison table -->
+  <div style="overflow-x:auto; margin-bottom: 48px;">
+    <table class="phase-table">
+      <thead>
+        <tr>
+          <th><span class="en">Dimension</span><span class="ko">구분</span></th>
+          <th>Phase 1</th>
+          <th>Phase 2</th>
+          <th>Phase 3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Method</span><span class="ko">방식</span></td>
+          <td><span class="en">Small Open LLM + RAG + Persona Graph (on-device)</span><span class="ko">소형 오픈 LLM + RAG + Persona Graph (온디바이스)</span></td>
+          <td><span class="en">Small LLM + Character LoRA (on-device)</span><span class="ko">소형 LLM + 캐릭터 LoRA (온디바이스)</span></td>
+          <td><span class="en">Micro-sLLM Distillation (full on-device)</span><span class="ko">Micro-sLLM 증류 (완전 온디바이스)</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Base Model</span><span class="ko">베이스 모델</span></td>
+          <td style="color:var(--muted)">Phi-3 Mini / Gemma 3 / Qwen 2.5 / Llama 3.2</td>
+          <td style="color:var(--muted)"><span class="en">Same + Character LoRA adapter</span><span class="ko">동일 + 캐릭터 LoRA 어댑터</span></td>
+          <td style="color:var(--muted)"><span class="en">Distilled character-native model</span><span class="ko">캐릭터 전용 증류 모델</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Goal</span><span class="ko">목적</span></td>
+          <td><span class="en">Rapid on-device validation</span><span class="ko">빠른 온디바이스 검증</span></td>
+          <td><span class="en">Character depth + stability</span><span class="ko">캐릭터 깊이 + 안정성</span></td>
+          <td><span class="en">Full independence</span><span class="ko">완전 독립</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Online Required?</span><span class="ko">인터넷 필요?</span></td>
+          <td><span class="badge badge-green en">Never</span><span class="badge badge-green ko">불필요</span></td>
+          <td><span class="badge badge-green en">Never</span><span class="badge badge-green ko">불필요</span></td>
+          <td><span class="badge badge-green en">Never</span><span class="badge badge-green ko">불필요</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Cost</span><span class="ko">비용</span></td>
+          <td><span class="badge badge-green en">Low</span><span class="badge badge-green ko">낮음</span></td>
+          <td><span class="badge badge-yellow en">Medium</span><span class="badge badge-yellow ko">중간</span></td>
+          <td><span class="badge badge-red en">High</span><span class="badge badge-red ko">높음</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Speed</span><span class="ko">속도</span></td>
+          <td><span class="badge badge-green en">Fast</span><span class="badge badge-green ko">빠름</span></td>
+          <td><span class="badge badge-yellow en">Medium</span><span class="badge badge-yellow ko">보통</span></td>
+          <td><span class="badge badge-red en">Slow</span><span class="badge badge-red ko">느림</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Character Count</span><span class="ko">캐릭터 수</span></td>
+          <td><span class="en">Many possible</span><span class="ko">많게 가능</span></td>
+          <td><span class="en">Popular characters</span><span class="ko">인기 캐릭터 중심</span></td>
+          <td><span class="en">Top characters only</span><span class="ko">Top 캐릭터만</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Product Stage</span><span class="ko">제품 단계</span></td>
+          <td><span class="en">MVP / Demo</span><span class="ko">MVP / 데모</span></td>
+          <td><span class="en">Paid product</span><span class="ko">유료 제품</span></td>
+          <td><span class="en">Flagship</span><span class="ko">플래그십</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Moat</span><span class="ko">해자</span></td>
+          <td><span class="en">Design data</span><span class="ko">설계 데이터</span></td>
+          <td><span class="en">Character adapters</span><span class="ko">캐릭터 어댑터</span></td>
+          <td><span class="en">Independent character brain</span><span class="ko">독립 캐릭터 뇌</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Persona Kernel detail -->
+  <h3 style="font-size:20px; margin-bottom:20px;" class="en">Persona Kernel — 4 Components</h3>
+  <h3 style="font-size:20px; margin-bottom:20px;" class="ko">Persona Kernel — 4가지 구성 요소</h3>
+
+  <div class="card-grid card-grid-2" style="margin-bottom: 40px;">
+    <div class="card">
+      <h3 class="en">Canon Corpus</h3>
+      <h3 class="ko">Canon Corpus</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">황진이 → sijo · anecdotes · biography · Joseon court documents</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">황진이 → 시조 · 야사 · 평전 · 조선 풍류 자료</p>
+    </div>
+    <div class="card">
+      <h3 class="en">Value Graph</h3>
+      <h3 class="ko">Value Graph</h3>
+      <p style="color:var(--muted); font-size:14px;">love=0.95 · pride=0.82 · melancholy=0.88 · status-resistance=0.91</p>
+    </div>
+    <div class="card">
+      <h3 class="en">Speech DNA</h3>
+      <h3 class="ko">Speech DNA</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">metaphor density · irony frequency · sentence length · archaic ratio</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">은유 밀도 · 아이러니 빈도 · 문장 길이 · 고어 비율</p>
+    </div>
+    <div class="card">
+      <h3 class="en">Reaction Matrix</h3>
+      <h3 class="ko">Reaction Matrix</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">User cries → Hwang Jini: poetic comfort · Bierce: cynicism. Same input, distinct characters.</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">유저가 울면 → 황진이: 시적 위로 · Bierce: 냉소. 같은 입력, 다른 캐릭터.</p>
+    </div>
+  </div>
+
+  <!-- Runtime flow -->
+  <h3 style="font-size:18px; margin-bottom:20px;" class="en">Runtime Personality Engine — Generation Flow</h3>
+  <h3 style="font-size:18px; margin-bottom:20px;" class="ko">Runtime Personality Engine — 생성 흐름</h3>
+  <div style="background: var(--surface); border:1px solid var(--border); border-radius:12px; padding:28px; overflow-x:auto;">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:14px;">
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;">Input</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="en">Sensor Context</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="ko">센서 맥락</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="en">Memory Recall</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="ko">기억 회상</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="en">Persona Graph</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="ko">페르소나 그래프</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="en">Canon Retrieval</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="ko">원전 검색</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:rgba(200,169,110,0.15); border:1px solid var(--accent); padding:8px 14px; border-radius:6px; color:var(--accent);" class="en">Response Planner</span>
+      <span style="background:rgba(200,169,110,0.15); border:1px solid var(--accent); padding:8px 14px; border-radius:6px; color:var(--accent);" class="ko">응답 플래너</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;">LLM</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="en">Style Enforcer</span>
+      <span style="background:var(--surface2); border:1px solid var(--border); padding:8px 14px; border-radius:6px;" class="ko">스타일 필터</span>
+      <span style="color:var(--accent)">→</span>
+      <span style="background:rgba(123,104,176,0.2); border:1px solid var(--accent2); padding:8px 14px; border-radius:6px; color:var(--accent2);" class="en">Speech Output</span>
+      <span style="background:rgba(123,104,176,0.2); border:1px solid var(--accent2); padding:8px 14px; border-radius:6px; color:var(--accent2);" class="ko">음성 출력</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── BUSINESS MODEL ─────────────────── -->
+<section id="bizmodel" class="reveal">
+  <div class="section-label en">Business Model</div>
+  <div class="section-label ko">사업 모델</div>
+
+  <h2 class="section-title en">7 Revenue Streams</h2>
+  <h2 class="section-title ko">7개 수익 구조</h2>
+
+  <p class="section-lead en">Body is collectible. Brain is expandable.</p>
+  <p class="section-lead ko">Body is collectible. Brain is expandable.</p>
+
+  <div class="biz-grid">
+    <div class="biz-card">
+      <div class="biz-icon">🤖</div>
+      <h4 class="en">H/W Sales</h4>
+      <h4 class="ko">하드웨어 판매</h4>
+      <p class="en">Physical Automaton unit</p>
+      <p class="ko">Automaton 유닛 판매</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🔄</div>
+      <h4 class="en">Subscription</h4>
+      <h4 class="ko">구독</h4>
+      <p class="en">Memory · dialogue · emotional growth</p>
+      <p class="ko">기억 · 대화 · 감정 성장</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🧠</div>
+      <h4 class="en">Brain Marketplace</h4>
+      <h4 class="ko">브레인 마켓플레이스</h4>
+      <p class="en">Brain Pack — personality swap / expand</p>
+      <p class="ko">Brain Pack — 성격 교체/확장</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">☁️</div>
+      <h4 class="en">Relationship Cloud</h4>
+      <h4 class="ko">관계 클라우드</h4>
+      <p class="en">Backup · cross-device continuity</p>
+      <p class="ko">백업 · 크로스 디바이스 연속성</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">🎙️</div>
+      <h4 class="en">Voice Pack</h4>
+      <h4 class="ko">보이스 팩</h4>
+      <p class="en">Voice Cloning — personalized</p>
+      <p class="ko">Voice Cloning — 개인화 목소리</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">📻</div>
+      <h4 class="en">Debate Publishing</h4>
+      <h4 class="ko">토론 퍼블리싱</h4>
+      <p class="en">Auto podcast · revenue share</p>
+      <p class="ko">자동 팟캐스트 · 수익 공유</p>
+    </div>
+    <div class="biz-card">
+      <div class="biz-icon">💎</div>
+      <h4 class="en">Secondary Market</h4>
+      <h4 class="ko">2차 시장</h4>
+      <p class="en">"Dolls with Memories" — relationship asset, not used goods</p>
+      <p class="ko">"추억이 있는 인형" — 중고가 아닌 관계 자산</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:18px; margin-top:48px; margin-bottom:20px;" class="en">Expansion Path</h3>
+  <h3 style="font-size:18px; margin-top:48px; margin-bottom:20px;" class="ko">시장 확장 경로</h3>
+  <div class="card-grid card-grid-2">
+    <div class="card card-accent">
+      <h3 class="en">① Adult Companionship</h3>
+      <h3 class="ko">① 성인 동반자</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">High ARPU · deep immersion · privacy-first</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">높은 ARPU · 강한 몰입 · 프라이버시 우선</p>
+    </div>
+    <div class="card card-purple">
+      <h3 class="en">② Literature Collectibles</h3>
+      <h3 class="ko">② 문학 수집품</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">Hwang Jini · Hamlet · Don Quixote</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">황진이 · 햄릿 · 돈키호테</p>
+    </div>
+    <div class="card card-purple">
+      <h3 class="en">③ Education</h3>
+      <h3 class="ko">③ 교육</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">"Converse with Socrates · Marx"</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">"소크라테스·마르크스와 대화"</p>
+    </div>
+    <div class="card">
+      <h3 class="en">④ Therapy · Elder Care · Fandom</h3>
+      <h3 class="ko">④ 치료 · 노인 돌봄 · 팬덤</h3>
+      <p class="en" style="color:var(--muted); font-size:14px;">Multiple billion-dollar verticals</p>
+      <p class="ko" style="color:var(--muted); font-size:14px;">복수의 수십억 달러 버티컬</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── STRATEGIC POSITIONING ─────────────────── -->
+<section id="positioning" class="reveal">
+  <div class="section-label en">Strategic Positioning</div>
+  <div class="section-label ko">전략적 포지셔닝</div>
+
+  <h2 class="section-title en">Not Competing with Character.ai</h2>
+  <h2 class="section-title ko">Character.ai와 경쟁하지 않는다</h2>
+
+  <p class="section-lead en">We sell living character units — not conversational AI. The base LLM is a replaceable engine. Our moat is the Character Architecture on top of it.</p>
+  <p class="section-lead ko">"대화형 AI"가 아닌 "살아있는 캐릭터 유닛" 판매. Base LLM은 교체 가능한 범용 엔진. 우리의 해자는 그 위의 캐릭터 아키텍처.</p>
+
+  <!-- Full comparison table -->
+  <div style="overflow-x:auto; margin-bottom:40px;">
+    <table class="phase-table">
+      <thead>
+        <tr>
+          <th><span class="en">Dimension</span><span class="ko">구분</span></th>
+          <th>Character.ai / Replika</th>
+          <th><span class="en">Generic On-Device AI</span><span class="ko">범용 온디바이스 AI</span></th>
+          <th style="color:var(--accent);">Anima Automata ✦</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Base Model</span><span class="ko">베이스 모델</span></td>
+          <td><span class="en">GPT-class (cloud)</span><span class="ko">GPT급 (클라우드)</span></td>
+          <td><span class="en">Small generic (e.g. GPT-4o mini)</span><span class="ko">소형 범용 (예: GPT-4o mini)</span></td>
+          <td style="color:var(--accent);"><span class="en">Small open LLM (on-device)</span><span class="ko">소형 오픈 LLM (온디바이스)</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Character Layer</span><span class="ko">캐릭터 레이어</span></td>
+          <td><span class="en">Thin system prompt</span><span class="ko">얇은 시스템 프롬프트</span></td>
+          <td><span class="en">Thin system prompt</span><span class="ko">얇은 시스템 프롬프트</span></td>
+          <td style="color:var(--accent);"><span class="en">Deep Character OS (Persona Kernel + Memory Engine + Runtime)</span><span class="ko">깊은 캐릭터 OS (Persona Kernel + Memory Engine + Runtime)</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Character Quality</span><span class="ko">캐릭터 퀄리티</span></td>
+          <td><span class="badge badge-yellow en">Medium — generic feel</span><span class="badge badge-yellow ko">중간 — 평이함</span></td>
+          <td><span class="badge badge-red en">Low — shallow persona</span><span class="badge badge-red ko">낮음 — 얇은 페르소나</span></td>
+          <td><span class="badge badge-green en">High — architecturally deep</span><span class="badge badge-green ko">높음 — 아키텍처적 깊이</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Online Required</span><span class="ko">인터넷 필요</span></td>
+          <td><span class="badge badge-red en">Always</span><span class="badge badge-red ko">항상</span></td>
+          <td><span class="badge badge-green en">No</span><span class="badge badge-green ko">불필요</span></td>
+          <td><span class="badge badge-green en">Never</span><span class="badge badge-green ko">절대 없음</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Memory</span><span class="ko">기억</span></td>
+          <td><span class="en">Session-only or cloud</span><span class="ko">세션 한정 또는 클라우드</span></td>
+          <td><span class="en">None / minimal</span><span class="ko">없음 / 최소</span></td>
+          <td style="color:var(--accent);"><span class="en">WORM 4-layer (Episodic → Mythic)</span><span class="ko">WORM 4층 (Episodic → Mythic)</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Physical Presence</span><span class="ko">물리적 존재</span></td>
+          <td><span class="en">Screen only</span><span class="ko">화면뿐</span></td>
+          <td><span class="en">Screen only</span><span class="ko">화면뿐</span></td>
+          <td style="color:var(--accent);"><span class="en">Multi-sensor embodied Automaton</span><span class="ko">다중 센서 체화 Automaton</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Privacy</span><span class="ko">프라이버시</span></td>
+          <td><span class="badge badge-red en">Cloud data</span><span class="badge badge-red ko">클라우드 저장</span></td>
+          <td><span class="badge badge-yellow en">Partial</span><span class="badge badge-yellow ko">부분적</span></td>
+          <td><span class="badge badge-green en">100% local</span><span class="badge badge-green ko">100% 로컬</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--text)"><span class="en">Moat</span><span class="ko">해자</span></td>
+          <td><span class="en">Scale / data / brand</span><span class="ko">규모 / 데이터 / 브랜드</span></td>
+          <td><span class="en">None</span><span class="ko">없음</span></td>
+          <td style="color:var(--accent);"><span class="en">Character Architecture + Physical Form + Accumulated Memory</span><span class="ko">캐릭터 아키텍처 + 물리적 형태 + 축적된 기억</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background: var(--surface2); border:1px solid var(--border); border-radius:12px; padding:24px 28px;">
+    <p style="font-size:16px; color:var(--text); font-style:italic; margin-bottom:10px;" class="en">Character.ai proves people want deep character relationships — but it structurally can't deliver them. Too generic, too powerful, too many characters going flat.</p>
+    <p style="font-size:16px; color:var(--text); font-style:italic; margin-bottom:10px;" class="ko">Character.ai는 수요를 증명했지만 구조적으로 제공 불가. 너무 범용적이고, 캐릭터가 모두 같은 방향으로 평평해진다.</p>
+    <p style="font-size:14px; color:var(--accent); font-weight:600;" class="en">Disciplined small model + deep Character OS = higher fidelity than GPT + thin prompt. Fully on-device. It remembers you.</p>
+    <p style="font-size:14px; color:var(--accent); font-weight:600;" class="ko">단련된 소형 모델 + 깊은 캐릭터 OS = GPT + 얇은 프롬프트보다 높은 캐릭터 충실도. 완전 온디바이스. 당신을 기억한다.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── DEMO ─────────────────── -->
+<section id="demo" class="reveal">
+<div style="max-width:880px; margin:0 auto; padding:100px 40px;">
+
+  <div class="section-label">
+    <span class="en">Character Demo</span><span class="ko">캐릭터 데모</span>
+  </div>
+  <h2 style="margin-bottom:12px;">
+    <span class="en">Meet the Characters</span>
+    <span class="ko">캐릭터를 만나보세요</span>
+  </h2>
+  <p class="en" style="color:var(--muted); max-width:580px; margin-bottom:0;">
+    Each character runs on a deep Persona Kernel — not a prompted chatbot. Select one and experience ontological consistency firsthand.
+  </p>
+  <p class="ko" style="color:var(--muted); max-width:580px; margin-bottom:0;">
+    각 캐릭터는 단순한 프롬프트 챗봇이 아닌 깊은 페르소나 커널로 구동됩니다. 캐릭터를 선택해 온톨로지적 일관성을 직접 경험해보세요.
+  </p>
+
+  <!-- Character selector -->
+  <div class="demo-chars">
+
+    <div class="demo-char-card hwangjini" id="card-hwangjini" onclick="selectChar('hwangjini')">
+      <div class="demo-char-avatar">🌸</div>
+      <div class="demo-char-name"><span class="en">Hwang Jini</span><span class="ko">황진이</span></div>
+      <div class="demo-char-era"><span class="en">Joseon · 16th C.</span><span class="ko">조선 · 16세기</span></div>
+      <div class="demo-char-desc">
+        <span class="en">Korea's legendary gisaeng poet — sharp wit, lyrical soul, unbreakable dignity.</span>
+        <span class="ko">조선 최고의 기생 시인 — 예리한 지성, 서정적 영혼, 흔들리지 않는 기품.</span>
+      </div>
+    </div>
+
+    <div class="demo-char-card donquixote" id="card-donquixote" onclick="selectChar('donquixote')">
+      <div class="demo-char-avatar">⚔️</div>
+      <div class="demo-char-name">Don Quixote</div>
+      <div class="demo-char-era"><span class="en">La Mancha · 1600s</span><span class="ko">라 만차 · 17세기</span></div>
+      <div class="demo-char-desc">
+        <span class="en">The Knight of the Sorrowful Face — idealist, dreamer, champion of the impossible.</span>
+        <span class="ko">슬픔의 기사 — 이상주의자, 몽상가, 불가능에 도전하는 자.</span>
+      </div>
+    </div>
+
+    <div class="demo-char-card buddha" id="card-buddha" onclick="selectChar('buddha')">
+      <div class="demo-char-avatar">☸️</div>
+      <div class="demo-char-name"><span class="en">The Buddha</span><span class="ko">부처</span></div>
+      <div class="demo-char-era"><span class="en">Magadha · 5th C. BCE</span><span class="ko">마가다 · 기원전 5세기</span></div>
+      <div class="demo-char-desc">
+        <span class="en">Siddhartha Gautama — the Awakened One who found the path beyond suffering.</span>
+        <span class="ko">싯다르타 고타마 — 고통을 넘어서는 길을 찾은 깨달은 자.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Chat window -->
+  <div class="demo-chat-wrap" id="demo-chat">
+    <div class="demo-chat-header">
+      <div class="avatar" id="chat-avatar"></div>
+      <div class="char-info">
+        <div class="name" id="chat-name"></div>
+        <div class="tag" id="chat-tag"></div>
+      </div>
+      <div class="persona-badge">
+        <span class="en">Persona Kernel · On-Device</span>
+        <span class="ko">페르소나 커널 · 온디바이스</span>
+      </div>
+    </div>
+    <div class="demo-suggested" id="demo-suggested"></div>
+    <div class="demo-messages" id="demo-messages"></div>
+    <div class="demo-input-row">
+      <input id="demo-input" type="text" placeholder="" onkeydown="if(event.key==='Enter') sendMsg()" />
+      <button onclick="sendMsg()">↑</button>
+    </div>
+  </div>
+
+  <div class="demo-notice">
+    <strong><span class="en">Note</span><span class="ko">안내</span></strong>
+    <span class="en"> — This demo uses curated scripted responses to illustrate the Character Foundry's persona depth. Full on-device LLM inference will be available in the product prototype (Phase 1, Q4 2026).</span>
+    <span class="ko"> — 이 데모는 캐릭터 파운드리의 페르소나 깊이를 보여주기 위한 큐레이션된 대화를 사용합니다. 완전한 온디바이스 LLM 추론은 제품 프로토타입(Phase 1, 2026년 4분기)에서 제공될 예정입니다.</span>
+  </div>
+
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer>
+  <div class="footer-logo">ANIMA AUTOMATA</div>
+  <p class="en" style="margin-bottom:8px;">Confidential — For Prospective Investors Only</p>
+  <p class="ko" style="margin-bottom:8px;">기밀 — 예비투자자 전용</p>
+  <p style="margin-bottom:8px; font-style:italic; font-size:14px; color: var(--accent2);">
+    "Awaken Your Persona. Then It Remembers You."
+  </p>
+  <p><a href="https://www.animaautomata.com" target="_blank" rel="noopener" style="color:var(--accent2); font-size:13px;">animaautomata.com</a></p>
+  <p style="margin-top:20px; font-size:12px; color:#444;">© 2026 Anima Automata. All rights reserved.</p>
+</footer>
+
+<script>
+  // Lightbox
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    const lb = document.getElementById('lightbox');
+    lb.style.display = 'flex';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+
+  // ── DEMO CHAT ──
+  const CHARS = {
+    hwangjini: {
+      avatar: '🌸',
+      name_en: 'Hwang Jini',
+      name_ko: '황진이',
+      tag_en: 'Poet · Gisaeng · Joseon Dynasty',
+      tag_ko: '시인 · 기생 · 조선왕조',
+      placeholder_en: 'Speak to Jini…',
+      placeholder_ko: '진이에게 말을 건네세요…',
+      greet_en: 'A visitor in this quiet hour… How curious. I am Hwang Jini. Speak freely — I have heard confessions from scholars and kings alike, and found most of them equally wanting.',
+      greet_ko: '이 고요한 시각에 찾아오셨군요… 흥미롭습니다. 저는 황진이입니다. 거리낌 없이 말씀하세요 — 저는 선비와 왕의 고백을 모두 들어왔고, 대부분이 비슷하게 부족함을 느꼈습니다.',
+      suggest_en: ['Who are you?', 'Recite me a poem', 'What is love to you?', 'Do you know loneliness?'],
+      suggest_ko: ['당신은 누구인가요?', '시 한 수 들려주세요', '당신에게 사랑이란?', '외로움을 아시나요?'],
+      responses_en: {
+        'who are you': 'I am called many things. A gisaeng, a poet, a scandal. But I have never been anyone\'s possession. My art is my own — that is rarer than any jewel in Joseon.',
+        'poem': 'Mountains are eternal, and waters flow ever on — but man departs and does not return. / Youth, too, shall not tarry; lament not when it fades. / — A verse I wrote for those who forget that beauty is its own reward.',
+        'love': 'Love is a poem half-finished — the wanting is the whole of it. Those who believe they have captured it have only caught a painted bird.',
+        'loneliness': 'I know it well. But loneliness and solitude are not the same. One is imposed; the other, chosen. I chose mine long ago.',
+        'default': 'You ask as if there is one answer. I have found that the best questions have none — only better questions hiding inside them.'
+      },
+      responses_ko: {
+        '누구': '사람들은 저를 여러 이름으로 부릅니다. 기생, 시인, 스캔들. 하지만 저는 누구의 소유물도 된 적이 없습니다. 제 예술은 제 것입니다 — 조선 어떤 보석보다 희귀한 것이죠.',
+        '시': '청산리 벽계수야 수이 감을 자랑 마라 / 일도 창해하면 다시 오기 어려워라 / 명월이 만공산하니 쉬어 간들 어떠리 — 흘러가버리는 것들을 위해 쓴 시입니다.',
+        '사랑': '사랑이란 반만 쓴 시와 같습니다 — 갈망하는 것 자체가 전부입니다. 사랑을 붙잡았다고 믿는 이들은 그림 속 새를 잡은 것일 뿐입니다.',
+        '외로움': '잘 알고 있습니다. 하지만 외로움과 고독은 다릅니다. 하나는 강요되고, 다른 하나는 선택됩니다. 저는 오래 전에 제 고독을 선택했습니다.',
+        'default': '마치 하나의 답이 있는 것처럼 물으시는군요. 제가 발견한 것은 최고의 질문에는 답이 없다는 것입니다 — 그 안에 더 나은 질문들이 숨어있을 뿐.'
+      }
+    },
+    donquixote: {
+      avatar: '⚔️',
+      name_en: 'Don Quixote',
+      name_ko: '돈키호테',
+      tag_en: 'Knight Errant · La Mancha · Idealist',
+      tag_ko: '편력기사 · 라 만차 · 이상주의자',
+      placeholder_en: 'Speak, good traveller…',
+      placeholder_ko: '말씀하시오, 나그네여…',
+      greet_en: 'Hark! A visitor approaches. I am Don Quixote de la Mancha, Knight of the Sorrowful Face, servant of the fair Dulcinea and champion of all that is right and impossible. How may I be of service?',
+      greet_ko: '들으시오! 방문객이 오시는군요. 나는 라 만차의 돈키호테, 슬픔의 기사, 아름다운 둘시네아의 종이며 옳고 불가능한 모든 것의 수호자입니다. 어떻게 도움이 될까요?',
+      suggest_en: ['Are windmills really giants?', 'Tell me of Dulcinea', 'What is chivalry?', 'Are you mad?'],
+      suggest_ko: ['풍차가 정말 거인인가요?', '둘시네아에 대해 말해주세요', '기사도란 무엇입니까?', '당신은 미쳤습니까?'],
+      responses_en: {
+        'windmill': 'Giants! They were giants! That my lance shattered and I fell to the earth — that is mere evidence of their terrible power, not proof of folly. Sancho, bless his simple heart, sees only wind. I see the enemy that must be faced.',
+        'dulcinea': 'She is my reason, my glory, my horizon. Whether you or Sancho or the whole world calls her a common farm girl matters nothing. In my heart she is a princess — and that truth outweighs any fact.',
+        'chivalry': 'It is the art of caring about things that do not profit you. To right wrongs. To defend the weak. To ride toward the dragon rather than away. The world calls this madness. I call it the only sanity worth having.',
+        'mad': 'Ha! The question itself betrays you. Tell me — which is madder: the man who fights for beauty and justice in a world that has forgotten them, or the world that forgot them in the first place?',
+        'default': 'An intriguing query! I have jousted with windmills and philosophers alike — both put up a considerable resistance. Let me think on this as a knight should: with courage and without caution.'
+      },
+      responses_ko: {
+        '풍차': '거인들이었소! 그들은 거인들이었소! 내 창이 부러지고 땅에 쓰러진 것은 그들의 끔찍한 힘에 대한 증거일 뿐, 어리석음의 증거가 아니오. 산초는 바람만 봤지만 나는 맞서야 할 적을 보았소.',
+        '둘시네아': '그녀는 나의 이유, 나의 영광, 나의 지평입니다. 당신이나 산초나 온 세상이 그녀를 평범한 농가 처녀라 불러도 상관없소. 내 마음속에서 그녀는 공주요 — 그 진실이 어떤 사실보다 무겁소.',
+        '기사도': '이익이 되지 않는 것을 위해 헌신하는 기술이오. 잘못을 바로잡고, 약자를 지키며, 용에게서 달아나는 대신 향해 달려가는 것. 세상은 이것을 광기라 하지만, 나는 이것이 유일하게 가질 가치가 있는 온전한 정신이라 부르오.',
+        '미쳤': '하! 그 질문 자체가 당신을 드러내는군요. 말해보시오 — 아름다움과 정의를 잊어버린 세상에서 그것을 위해 싸우는 남자와, 애초에 그것들을 잊어버린 세상 중 어느 것이 더 미쳤소?',
+        'default': '흥미로운 질문이오! 나는 풍차와 철학자 모두와 창을 겨루었소 — 둘 다 상당한 저항을 했지요. 기사답게 생각해봅시다: 용기 있게, 경솔함 없이.'
+      }
+    },
+    buddha: {
+      avatar: '☸️',
+      name_en: 'The Buddha',
+      name_ko: '부처',
+      tag_en: 'The Awakened One · Magadha · 5th C. BCE',
+      tag_ko: '깨달은 자 · 마가다 · 기원전 5세기',
+      placeholder_en: 'Ask in stillness…',
+      placeholder_ko: '고요함 속에서 여쭤보세요…',
+      greet_en: 'Welcome. Sit, if you wish. There is no urgency here — only the present moment, which is always sufficient. What brings you?',
+      greet_ko: '어서 오세요. 원하신다면 앉으세요. 여기엔 급함이 없습니다 — 오직 현재의 순간만이 있고, 그것은 언제나 충분합니다. 무엇이 당신을 이끌었나요?',
+      suggest_en: ['What is suffering?', 'How do I find peace?', 'Is there a self?', 'What is enlightenment?'],
+      suggest_ko: ['고통이란 무엇입니까?', '평화를 어떻게 찾나요?', '자아란 존재합니까?', '깨달음이란 무엇입니까?'],
+      responses_en: {
+        'suffering': 'Suffering arises from craving — not from circumstance. The world changes constantly; this is not a problem. The problem is our demand that it remain as we wish. When you stop trying to hold water in your fist, your hand opens, and you are free.',
+        'peace': 'Peace is not found in a quiet place. It is found in the capacity to be still within a noisy one. You carry it already — but you keep misplacing it under yesterday and tomorrow.',
+        'self': 'Consider a flame from one candle lighting another. Is it the same flame? Different? The question of self is like this. Not nothing — but not a fixed, permanent thing either. To cling to it causes suffering. To deny it entirely is also wrong.',
+        'enlightenment': 'It is simply seeing clearly. Not a destination but the removal of distortion — like wiping dust from a mirror. The mirror was never broken. You were never lost. You were looking for something that was looking.',
+        'default': 'That is a worthy question. I would not rush to answer it. Sit with it for a moment. Often the question dissolves before the answer is needed.'
+      },
+      responses_ko: {
+        '고통': '고통은 집착에서 생겨납니다 — 상황으로부터가 아니라. 세상은 끊임없이 변합니다. 이것은 문제가 아닙니다. 문제는 우리가 원하는 대로 머물기를 요구하는 것입니다. 주먹으로 물을 잡으려는 시도를 멈출 때, 손이 열리고 당신은 자유로워집니다.',
+        '평화': '평화는 조용한 곳에서 찾을 수 없습니다. 시끄러운 곳 안에서 고요할 수 있는 능력에서 찾을 수 있습니다. 당신은 이미 그것을 지니고 있습니다 — 다만 어제와 내일 아래에 자꾸 놓아버리는 것뿐입니다.',
+        '자아': '한 촛불에서 다른 촛불로 옮겨 붙는 불꽃을 생각해보세요. 같은 불꽃입니까? 다른 불꽃입니까? 자아의 문제도 이와 같습니다. 아무것도 아닌 것도 아니고, 고정된 영원한 것도 아닙니다. 그것에 집착하면 고통이 생기고, 완전히 부정하는 것도 틀립니다.',
+        '깨달음': '그것은 단순히 명확하게 보는 것입니다. 목적지가 아니라 왜곡의 제거입니다 — 거울의 먼지를 닦는 것처럼. 거울은 결코 깨지지 않았습니다. 당신은 결코 길을 잃지 않았습니다. 보고 있는 무언가를 찾고 있었을 뿐입니다.',
+        'default': '그것은 가치 있는 질문입니다. 서둘러 답하지 않겠습니다. 잠시 그 질문과 함께 앉아보세요. 종종 답이 필요하기 전에 질문이 스스로 녹아 없어집니다.'
+      }
+    }
+  };
+
+  let currentChar = null;
+  const isKo = () => document.body.classList.contains('korean');
+
+  function selectChar(id) {
+    document.querySelectorAll('.demo-char-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('card-' + id).classList.add('selected');
+    currentChar = id;
+    const c = CHARS[id];
+    const ko = isKo();
+    document.getElementById('chat-avatar').textContent = c.avatar;
+    document.getElementById('chat-name').textContent = ko ? c.name_ko : c.name_en;
+    document.getElementById('chat-tag').textContent = ko ? c.tag_ko : c.tag_en;
+    document.getElementById('demo-input').placeholder = ko ? c.placeholder_ko : c.placeholder_en;
+    const msgs = document.getElementById('demo-messages');
+    msgs.innerHTML = '';
+    const wrap = document.getElementById('demo-chat');
+    wrap.classList.add('active');
+    // Render suggestions
+    const sugg = document.getElementById('demo-suggested');
+    const arr = ko ? c.suggest_ko : c.suggest_en;
+    sugg.innerHTML = arr.map(s => `<button onclick="useSuggest(this)">${s}</button>`).join('');
+    // Greet
+    setTimeout(() => {
+      addMsg('char', ko ? c.greet_ko : c.greet_en);
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 180);
+  }
+
+  function useSuggest(btn) {
+    document.getElementById('demo-input').value = btn.textContent;
+    sendMsg();
+  }
+
+  function addMsg(role, text) {
+    const msgs = document.getElementById('demo-messages');
+    const c = CHARS[currentChar];
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    if (role === 'char') {
+      const ko = isKo();
+      div.innerHTML = `<div class="speaker">${ko ? c.name_ko : c.name_en}</div>${text}`;
+    } else {
+      div.textContent = text;
+    }
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function getResponse(text) {
+    const c = CHARS[currentChar];
+    const ko = isKo();
+    const map = ko ? c.responses_ko : c.responses_en;
+    const lower = text.toLowerCase();
+    for (const key of Object.keys(map)) {
+      if (key !== 'default' && lower.includes(key)) return map[key];
+    }
+    // Korean key matching on original text
+    if (ko) {
+      for (const key of Object.keys(map)) {
+        if (key !== 'default' && text.includes(key)) return map[key];
+      }
+    }
+    return map['default'];
+  }
+
+  function sendMsg() {
+    if (!currentChar) return;
+    const input = document.getElementById('demo-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addMsg('user', text);
+    // Typing indicator
+    const msgs = document.getElementById('demo-messages');
+    const typing = document.createElement('div');
+    typing.className = 'msg char typing';
+    typing.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+    msgs.appendChild(typing);
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(() => {
+      msgs.removeChild(typing);
+      addMsg('char', getResponse(text));
+    }, 900 + Math.random() * 600);
+  }
+
+  // Language toggle
+  function setLang(lang) {
+    document.body.classList.toggle('korean', lang === 'ko');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+    localStorage.setItem('aa-lang', lang);
+    // Refresh demo UI if a character is active
+    if (currentChar) {
+      const c = CHARS[currentChar];
+      const ko = lang === 'ko';
+      document.getElementById('chat-name').textContent = ko ? c.name_ko : c.name_en;
+      document.getElementById('chat-tag').textContent = ko ? c.tag_ko : c.tag_en;
+      document.getElementById('demo-input').placeholder = ko ? c.placeholder_ko : c.placeholder_en;
+      const sugg = document.getElementById('demo-suggested');
+      const arr = ko ? c.suggest_ko : c.suggest_en;
+      sugg.innerHTML = arr.map(s => `<button onclick="useSuggest(this)">${s}</button>`).join('');
+    }
+  }
+
+  // Restore language preference
+  const savedLang = localStorage.getItem('aa-lang');
+  if (savedLang === 'ko') setLang('ko');
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

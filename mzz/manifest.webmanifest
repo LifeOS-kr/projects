@@ -1,0 +1,15 @@
+{
+  "name": "영서전 · MZZ",
+  "short_name": "영서전",
+  "description": "지금부터 말로 쌓아 가는 내 인생 이야기 — 젊은 사람의 자서전",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#FBF6EC",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
